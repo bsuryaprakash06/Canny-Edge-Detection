@@ -16,7 +16,7 @@ Install Python 3 and the notebook dependencies:
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate  # Windows: .venv\\Scripts\\activate
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
 python -m pip install opencv-python numpy matplotlib notebook
 ```
 
