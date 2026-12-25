@@ -1,6 +1,6 @@
 # Canny Edge Detection
 
-A Jupyter Notebook exploring Canny edge detection and how its thresholds and Gaussian smoothing affect edge continuity and noise in the included architectural image, `WhiteHouse.jpg`.
+A Python project and Jupyter Notebook exploring standard and advanced Canny edge detection—including automatic hysteresis thresholding, multi-scale fusion, bilateral pre-filtering, and L1/L2 gradient norm comparison—on `WhiteHouse.jpg`.
 
 ## What the notebook covers
 
@@ -10,34 +10,71 @@ A Jupyter Notebook exploring Canny edge detection and how its thresholds and Gau
 - Compare the medium-threshold result with a larger 9x9 Gaussian kernel (`sigma=2`).
 - Display the resulting binary edge maps side by side.
 
+## Advanced Techniques
+
+In addition to the four manual threshold/blur cases above, `src/edges.py` and the updated notebook (`Canny-Edge-Detection.ipynb`) include:
+
+| Technique | Function | Description |
+| :--- | :--- | :--- |
+| **Auto-Canny** | `auto_canny` | Derives hysteresis thresholds automatically from the median pixel intensity |
+| **Otsu-Canny** | `otsu_canny` | Uses Otsu's optimal global threshold as the upper hysteresis bound |
+| **Multi-Scale Canny Fusion** | `multiscale_canny` | Fuses edge maps across multiple Gaussian scales via majority voting |
+| **Bilateral + Canny** | `bilateral_canny` | Applies edge-preserving bilateral smoothing before hysteresis detection |
+| **L1 vs L2 Norm & Edge Density** | `canny_standard`, `edge_density` | Quantifies edge coverage under both gradient norms |
+
 ## Requirements
 
-Install Python 3 and the notebook dependencies:
+Install Python 3 and set up a virtual environment:
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate  # Windows: .venv\Scripts\activate
-python -m pip install opencv-python numpy matplotlib notebook
+python -m pip install -r requirements.txt
+```
+
+## Project Structure
+
+```text
+Canny-Edge-Detection/
+├── src/
+│   ├── __init__.py
+│   ├── edges.py                    # Standard & advanced Canny edge detection pipelines
+│   └── cli.py                      # Command-line runner with edge density reporting
+├── tests/
+│   ├── __init__.py
+│   └── test_edges.py               # Unit tests covering all Canny modes and CLI
+├── Canny-Edge-Detection.ipynb      # Notebook with manual & advanced techniques + outputs
+├── WhiteHouse.jpg                  # Sample architectural image
+├── pytest.ini
+├── requirements.txt
+├── LICENSE
+└── README.md
 ```
 
 ## Run
 
-Launch the notebook from the repository root and run its cells in order:
+Run all Canny modes via the CLI (prints thresholds and edge density percentages):
+
+```bash
+python -m src.cli --input WhiteHouse.jpg --mode all --output-dir output
+```
+
+Run a single mode with L2 gradient norm:
+
+```bash
+python -m src.cli --input WhiteHouse.jpg --mode auto --l2 --output-dir output
+```
+
+Or launch the notebook from the repository root and run its cells in order:
 
 ```bash
 jupyter notebook Canny-Edge-Detection.ipynb
 ```
 
-The notebook loads `WhiteHouse.jpg` through a relative path. Start Jupyter in the repository directory so the input image is available.
+## Running Tests
 
-## Repository contents
-
-```text
-.
-├── Canny-Edge-Detection.ipynb
-├── WhiteHouse.jpg
-├── LICENSE
-└── README.md
+```bash
+python -m pytest -v
 ```
 
 ## References
@@ -47,4 +84,4 @@ The notebook loads `WhiteHouse.jpg` through a relative path. Start Jupyter in th
 
 ## License
 
-See [LICENSE](LICENSE) for the terms applicable to this repository.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
